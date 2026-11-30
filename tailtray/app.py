@@ -3,9 +3,9 @@ import signal
 import sys
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QLabel, QMessageBox
 
-from . import __version__
+from . import __url__, __version__
 from .asn import AsnDb
 from .cli import Tailscale
 from .tray import TailtrayIcon
@@ -48,14 +48,21 @@ class App:
 
     def about(self, daemon_version=""):
         st = self.tray.state
-        lines = [f"tailtray {__version__}", "A system-tray client for Tailscale on Linux.", ""]
-        lines.append(f"Tailscale daemon: {daemon_version or 'unknown'}")
+        rows = [f"<b>tailtray {__version__}</b>",
+                "A system-tray client for Tailscale on Linux.",
+                "",
+                f'<a href="{__url__}">{__url__}</a>',
+                "",
+                f"Tailscale daemon: {daemon_version or 'unknown'}"]
         if st and st.login_server:
-            lines.append(f"Login server: {st.login_server}")
+            rows.append(f"Login server: {st.login_server}")
         if st and st.tailnet:
-            lines.append(f"Tailnet: {st.tailnet}")
-        box = QMessageBox(QMessageBox.Icon.Information, "About tailtray", "\n".join(lines))
-        box.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            rows.append(f"Tailnet: {st.tailnet}")
+        box = QMessageBox(QMessageBox.Icon.Information, "About tailtray", "<br>".join(rows))
+        box.setTextFormat(Qt.TextFormat.RichText)
+        box.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+        for label in box.findChildren(QLabel):
+            label.setOpenExternalLinks(True)
         box.exec()
 
     def run(self):
