@@ -1,5 +1,5 @@
 pkgname=tailtray
-pkgver=0.1.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="System-tray client for Tailscale on Linux"
 arch=('any')

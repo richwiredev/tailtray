@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tailtray"
-version = "0.1.0"
+dynamic = ["version"]
 description = "A system-tray client for Tailscale on Linux"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,6 +13,9 @@ dependencies = ["PySide6"]
 
 [project.scripts]
 tailtray = "tailtray.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "tailtray.__version__" }
 
 [tool.setuptools]
 packages = ["tailtray"]
