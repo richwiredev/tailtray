@@ -5,6 +5,15 @@ fills that gap with a native tray menu that works with any control server (Tails
 or Headscale). Nothing is hardcoded: peers, exit nodes and the login server are read
 from the `tailscale` CLI at runtime.
 
+## Screenshots
+
+![tailtray menu](screenshots/menu.png)
+
+Per-device LAN / carrier / relayed labels, and the settings submenu:
+
+![Device list](screenshots/devices.png)
+![Settings](screenshots/settings.png)
+
 ## Features
 
 - Connect and disconnect, account and login-server display
