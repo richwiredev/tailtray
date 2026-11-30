@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tailtray
+GenericName=Tailscale Tray
+Comment=System-tray client for Tailscale
+Exec=tailtray
+Icon=tailtray
+Categories=Network;
+Terminal=false
+StartupNotify=false
